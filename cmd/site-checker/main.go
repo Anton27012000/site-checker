@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"site-checker/internal/checker"
+	"site-checker/internal/cli"
 )
 
 func main() {
@@ -22,5 +23,7 @@ func main() {
 	}
 
 	c := checker.NewChecker()
-	c.CheckAll(ctx, urls)
+	results := c.CheckAll(ctx, urls)
+
+	cli.PrintResults(results)
 }
